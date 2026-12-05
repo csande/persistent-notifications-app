@@ -36,6 +36,7 @@ fun EditorScreen(
     canSave: Boolean,
     onFieldChange: (TextFieldValue) -> Unit,
     onSave: () -> Unit,
+    onDelete: () -> Unit,
     onCancel: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -74,14 +75,22 @@ fun EditorScreen(
                     .focusRequester(focusRequester),
             )
 
-            // Save on the left, Cancel on the right. Notes are deleted from their notification.
+            // Save, then Delete (only when editing an existing note), on the left.
+            // Cancel on the right.
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                TextButton(onClick = onSave, enabled = canSave) {
-                    Text(stringResource(R.string.action_save))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    TextButton(onClick = onSave, enabled = canSave) {
+                        Text(stringResource(R.string.action_save))
+                    }
+                    if (isEditing) {
+                        TextButton(onClick = onDelete) {
+                            Text(stringResource(R.string.action_delete))
+                        }
+                    }
                 }
                 TextButton(onClick = onCancel) {
                     Text(stringResource(R.string.action_cancel))
@@ -101,6 +110,7 @@ private fun EditorScreenNewPreview() {
             canSave = true,
             onFieldChange = {},
             onSave = {},
+            onDelete = {},
             onCancel = {},
         )
     }
@@ -116,6 +126,7 @@ private fun EditorScreenEditPreview() {
             canSave = false,
             onFieldChange = {},
             onSave = {},
+            onDelete = {},
             onCancel = {},
         )
     }

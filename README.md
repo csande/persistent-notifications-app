@@ -4,15 +4,15 @@ An Android app that turns short notes into persistent notifications. Each note s
 
 ## Features
 
-- **Create and edit notes** in a single activity. The editor has a text field with **Save** and **Cancel** buttons.
-    - A new note can be saved once it contains non-blank text.
-    - An existing note can be saved only after its text has been edited.
+- **Create and edit notes** in a single activity. The editor has a text field with **Save**, **Delete**, and **Cancel** buttons. Delete appears only when an existing note is being edited.
+  - A new note can be saved once it contains non-blank text.
+  - An existing note can be saved only after its text has been edited.
 - **One notification per note.** Tapping a notification opens the editor with the note's text filled in.
 - **Delete from the notification.** An expanded notification shows a text-only **Delete** action that removes the note without opening the app. It also works from the lock screen.
 - **Persistence.**
-    - Notifications are ongoing and not auto-cancelled.
-    - On Android 14 and later, ongoing notifications can still be swiped away, so a swiped note is re-posted automatically while it exists.
-    - All saved notes are re-posted after a reboot or an app update.
+  - Notifications are ongoing and not auto-cancelled.
+  - On Android 14 and later, ongoing notifications can still be swiped away, so a swiped note is re-posted automatically while it exists.
+  - All saved notes are re-posted after a reboot or an app update.
 - **Lock screen.** Notes use public visibility, so their full text is shown on the lock screen.
 - **Quick Settings tile.** A "New note" tile opens a blank editor. Large tiles show "QuickNote" and "New note"; small tiles show only the icon. The tile is added manually through the Quick Settings edit menu.
 - **Modern styling.** Jetpack Compose with Material 3, dynamic color (Material You), and edge-to-edge layout.

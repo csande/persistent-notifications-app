@@ -109,6 +109,7 @@ Notification settings, in `NotificationHelper`:
 - Low-importance channel, so there is no sound, vibration, or heads-up pop-up.
 - Ongoing, not auto-cancelled, and alerts only once.
 - Public lock-screen visibility.
+- The first line of a note is the notification title, which the system shows in bold and which hides the app name when collapsed. Further lines are the notification text. Text is only set when there is more than the title (or when a single line is long), so the grouped view does not show the same words twice.
 - A `BigTextStyle` so the full text shows when expanded.
 - A delete intent for re-posting after a swipe.
 - A text-only Delete action that does not require authentication.

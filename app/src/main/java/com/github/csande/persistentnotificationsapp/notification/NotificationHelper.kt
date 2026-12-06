@@ -5,10 +5,6 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import android.graphics.Typeface
-import android.text.Spannable
-import android.text.SpannableString
-import android.text.style.StyleSpan
 import androidx.core.app.NotificationCompat
 import com.github.csande.persistentnotificationsapp.MainActivity
 import com.github.csande.persistentnotificationsapp.R
@@ -18,6 +14,12 @@ import com.github.csande.persistentnotificationsapp.data.NoteRepository
 object NotificationHelper {
 
     private const val CHANNEL_ID = "persistent_notes"
+
+    /**
+     * Single-line notes longer than this are assumed not to fit on one line of the collapsed
+     * notification, so their full text is also set as the expanded text.
+     */
+    private const val LONG_TITLE_LENGTH = 30
 
     /** Posts a new notification for [note], or updates the existing one with the same ID. */
     fun show(context: Context, note: Note) {
@@ -52,24 +54,29 @@ object NotificationHelper {
             deleteActionIntent,
         ).build()
 
-        // Collapsed: the note text is the notification title. The system renders titles in
+        // The first line of the note is the notification title. The system renders titles in
         // its bold title style, and it hides the app name in the collapsed state whenever a
-        // title is present (it only shows the app name when there is no title or subtext).
+        // title is present.
         //
-        // Expanded: the full note text is shown in bold. The empty big content title hides the
-        // title line in the expanded view, so the text is not repeated.
-        val boldText = SpannableString(note.text).apply {
-            setSpan(StyleSpan(Typeface.BOLD), 0, length, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+        // Further lines are the notification text. Setting the title again as text would make
+        // the system show the same words twice in the collapsed group view, so text is only
+        // set when there is something to add.
+        val title = note.text.substringBefore('\n').trim()
+        val details = note.text.substringAfter('\n', "").trim()
+        val style = when {
+            details.isNotEmpty() -> NotificationCompat.BigTextStyle().bigText(details)
+            // A long single-line note is cut off in the title, so its full text is shown when
+            // expanded. The empty big content title hides the title line there, so the text
+            // is not repeated.
+            title.length > LONG_TITLE_LENGTH ->
+                NotificationCompat.BigTextStyle().setBigContentTitle("").bigText(title)
+            else -> null
         }
 
         val notification = NotificationCompat.Builder(appContext, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(note.text)
-            .setStyle(
-                NotificationCompat.BigTextStyle()
-                    .setBigContentTitle("")
-                    .bigText(boldText)
-            )
+            .setContentTitle(title)
+            .setStyle(style)
             .setContentIntent(contentIntent)
             .setDeleteIntent(deleteIntent)
             .addAction(deleteAction)
